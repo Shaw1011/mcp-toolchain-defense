@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# virtualenvs (never commit)
+venv/
+.venv/
+
+# run artifacts & evidence outputs (regenerate on demand)
+mcpdefense-flags.jsonl
+tests/acceptance/out/
+bench/*.jsonl
+bench/*.log
+bench/*.pid
+bench/grandchild.pid
+bench/stress_results.json
+bench/results_p2.json
+bench/baseline_results.json
+
+# OS noise
+Thumbs.db
+.DS_Store
+
+# secrets — never
+.env
+*.key

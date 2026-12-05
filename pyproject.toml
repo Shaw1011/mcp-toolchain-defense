@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-toolchain-defense"
+version = "0.2.0"
+description = "A traffic-light approval gate for MCP servers: asks you before an agent sends private data out or acts on injected instructions."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Shaw" }]
+keywords = ["mcp", "model-context-protocol", "ai-agents", "agent-security", "prompt-injection", "data-exfiltration"]
+dependencies = []
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Security",
+    "Programming Language :: Python :: 3",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/Shaw1011/mcp-toolchain-defense"
+Issues = "https://github.com/Shaw1011/mcp-toolchain-defense/issues"
+
+[project.scripts]
+mcpdefense = "mcpdefense.__main__:main"
+mcpdefense-pipe = "mcpdefense.pipe:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
