@@ -250,10 +250,15 @@ def test_force_killing_the_proxy_takes_the_server_tree_with_it(tmp_path):
         assert not alive(pids["server"]) and not alive(pids["grandchild"])
 
 
-@pytest.mark.skipif(not shutil.which("npx"), reason="npx not installed")
 def test_launchers_that_are_scripts_resolve(tmp_path):
-    r = cli(tmp_path, "pipe", "--log", str(tmp_path / "l.jsonl"), "--", "npx", "--version", timeout=90)
-    assert r.returncode == 0 and b"cannot start" not in r.stderr
+    """npx and uvx are .cmd or shell launchers: the gate has to find and start them the way a shell would."""
+    windows = sys.platform == "win32"
+    script = tmp_path / ("launcher.cmd" if windows else "launcher")
+    script.write_bytes(b"@echo off\r\nexit /b 0\r\n" if windows else b"#!/bin/sh\nexit 0\n")
+    script.chmod(0o755)
+    r = cli(tmp_path, "pipe", "--log", str(tmp_path / "l.jsonl"), "--", "launcher",
+            env={"PATH": str(tmp_path) + os.pathsep + os.environ.get("PATH", "")})
+    assert r.returncode == 0 and b"cannot start" not in r.stderr, r.stderr
 
 
 def test_a_missing_server_command_is_a_clear_error(tmp_path):
