@@ -1,5 +1,7 @@
 # MCP Toolchain Defense
 
+[![ci](https://github.com/Shaw1011/mcp-toolchain-defense/actions/workflows/ci.yml/badge.svg)](https://github.com/Shaw1011/mcp-toolchain-defense/actions/workflows/ci.yml)
+
 A traffic-light approval gate for MCP servers. It sits between your AI tool (Claude Desktop, Cursor, VS Code, OpenCode...) and one MCP server, forwards everything untouched, and **asks you** before the agent does something that could hurt.
 
 | Light | When | What happens |
@@ -63,7 +65,6 @@ Everything else is forwarded byte for byte. Lines that are not JSON are dropped 
 - It sees one stdio server per proxy. Remote (HTTP) servers can be wrapped through a stdio bridge such as `mcp-remote`.
 - It judges `tools/call`. Resources, prompts and sampling are scanned for secrets and injections, but only tool calls can be held for approval.
 - The in-host approval prompt (MCP elicitation) was checked against the official Python SDK clients (1.29 and 2.3). The OS-dialog fallback has only been verified on Windows; whether it appears on top inside every host is something to check with `python -m mcpdefense doctor --test-dialog` in yours.
-- The test suite passes on Linux (Ubuntu, Python 3.10 and 3.12). macOS has not been run.
 
 ## Evidence
 
@@ -74,6 +75,7 @@ Everything else is forwarded byte for byte. Lines that are not JSON are dropped 
 | Real third-party servers, official filesystem (npx) and fetch (uvx) | tool lists and results identical to a direct run; a `.env` read through one server turns the next server's `fetch` yellow, a secret in the URL red; a clean session stays green |
 | Windows | killing only the proxy process leaves no server or grandchild behind; server exit code is passed on; host EOF lets the server clean up |
 | Linux | the full suite passes (Ubuntu, Python 3.10 and 3.12); the yellow and red decisions of the real-server check pass; killing only the proxy kills the server, but not a child the server started itself |
+| CI | the suite passes on Windows, Linux and macOS with Python 3.10 and 3.14; the built wheel installs into a clean environment and runs `demo` |
 | Test suite | 79 unit tests and 23 end-to-end tests against a real proxy process; `MCPD_REAL=1 pytest tests/test_real_servers.py` runs the real-server check |
 
 The first two rows were measured with scripts that are not in this repository yet (they will live in `bench/`), so treat those two numbers as unverified until then. The Linux process-kill behaviour was checked by hand. The rest is covered by the test suite.
